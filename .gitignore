@@ -1,0 +1,8 @@
+*.log
+
+debug.log
+
+.env
+
+
+settings.json
