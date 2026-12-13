@@ -1,7 +1,13 @@
 [
   {"name": "Moscow", "lat": 55.75, "lon": 37.62},
+  {"name": "Saint Petersburg", "lat": 59.93, "lon": 30.32},
+  {"name": "Nizhny Novgorod", "lat": 56.30, "lon": 44.00},
+  {"name": "Kazan", "lat": 55.79, "lon": 49.11},
+  {"name": "Yekaterinburg", "lat": 56.84, "lon": 60.61},
+  {"name": "Novosibirsk", "lat": 55.01, "lon": 82.93},
+  {"name": "Sochi", "lat": 43.60, "lon": 39.73},
+  {"name": "Vladivostok", "lat": 43.12, "lon": 131.87},
+  {"name": "Kaliningrad", "lat": 54.71, "lon": 20.45},
   {"name": "London", "lat": 51.51, "lon": -0.13},
-  {"name": "Berlin", "lat": 52.52, "lon": 13.40},
-  {"name": "Nizhny Novgorod", "lat": 56.30, "lon": 44.00}
-
+  {"name": "Berlin", "lat": 52.52, "lon": 13.40}
 ]
