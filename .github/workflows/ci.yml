@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Validate cities.json
+        run: |
+          python3 -m json.tool cities.json > /dev/null
+          echo "cities.json is valid JSON"
+
+      - name: Check Python syntax
+        run: |
+          python3 -m py_compile main.py
+          python3 -m py_compile config.py
+          echo "Python syntax OK"
+
+      - name: Check all cities have coordinates
+        run: |
+          python3 -c "
+          import json
+          with open('cities.json') as f:
+              cities = json.load(f)
+          for c in cities:
+              assert 'name' in c and 'lat' in c and 'lon' in c, f'Bad city: {c}'
+          print(f'{len(cities)} cities have valid coordinates')
+          "
