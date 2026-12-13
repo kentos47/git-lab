@@ -1,3 +1,4 @@
+import cache
 import json
 import sys
 import requests
@@ -10,6 +11,10 @@ def load_cities(file_path):
 
 def get_weather(city_name, lat, lon):
     """Делает запрос к Open-Meteo API."""
+    cached = cache.load_cache()
+    cache_key = f"{city_name}_{lat}_{lon}"
+    if cache_key in cached:
+	    return cached[cached_key]
     params = {
         'latitude': lat,
         'longitude': lon,
@@ -38,7 +43,10 @@ def get_weather(city_name, lat, lon):
     else:
         condition = "Другое"
     
-    return f"{temp}°C, {condition}"
+    result =  f"{temp}°C, {condition}"
+    cached[cache_key] = result
+    cache.save_cache(cached)
+    return result
 
 def main():
     print("=== Weather CLI ===")
