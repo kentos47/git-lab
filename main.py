@@ -14,7 +14,7 @@ def get_weather(city_name, lat, lon):
     cached = cache.load_cache()
     cache_key = f"{city_name}_{lat}_{lon}"
     if cache_key in cached:
-	    return cached[cached_key]
+	    return cached[cache_key]
     params = {
         'latitude': lat,
         'longitude': lon,
